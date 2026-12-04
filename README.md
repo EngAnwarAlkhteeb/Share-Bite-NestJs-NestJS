@@ -1,31 +1,47 @@
-# ShareBite — NestJS Monorepo
+# ShareBite | NestJS Monorepo
 
-ShareBite rebuilt as a Turborepo monorepo: a location-based surplus-food distribution platform that connects food providers (individuals, restaurants, stores) with people who need it, to reduce food waste in Indonesia.
+**An alternative modular architecture for the ShareBite surplus-food distribution platform.**
 
-This is the NestJS version. The original full-stack app is in [Share-Bite](https://github.com/EngAnwarAlkhteeb/Share-Bite), and its standalone Express backend is in [ShareBite-Backend](https://github.com/EngAnwarAlkhteeb/ShareBite-Backend).
+## Overview
 
-## Stack
-- **Monorepo:** Turborepo (npm workspaces, `turbo run dev / build / lint`)
-- **Backend:** NestJS (TypeScript)
-- **Frontend:** Next.js (`frontend-nextjs/`)
-- **Admin:** Admin panel (`Admin/`)
+ShareBite explores digital food redistribution in Indonesia. This version organizes the project around a NestJS API, Next.js frontend and administration interface, using Turborepo to coordinate development and build tasks.
 
-## Structure
-```
-├── backend/           # NestJS API
-├── frontend-nextjs/   # Next.js app
-├── Admin/             # Admin panel
-├── turbo.json         # Turborepo tasks
-└── package.json       # npm@10.8.1 workspaces
-```
+## Architecture
 
-## Run it
+| Component | Technology or role |
+| --- | --- |
+| Backend | NestJS, TypeScript |
+| Frontend | Next.js |
+| Admin | Administration interface |
+| Tooling | Turborepo, npm workspaces |
+
+The root package declares an `apps/*` workspace pattern. Check the actual application directories and workspace configuration before running tasks.
+
+## Local development
+
 ```bash
+git clone https://github.com/EngAnwarAlkhteeb/Share-Bite-NestJs-NestJS.git
+cd Share-Bite-NestJs-NestJS
 npm install
-npm run dev     # turbo run dev — all apps
-npm run build   # turbo run build
+npm run dev
 ```
 
-## Notes
-- `node_modules/` is committed in this repo by mistake — it should be gitignored and removed in a cleanup pass. Do not copy it when cloning.
-- Never commit real secrets — use a local `.env` file.
+Root scripts also provide:
+
+```bash
+npm run build
+npm run lint
+```
+
+These are declared package scripts; successful execution has not been verified. Configure application-specific environment variables locally.
+
+## Related repositories
+
+- [ShareBite](https://github.com/EngAnwarAlkhteeb/Share-Bite): original full-stack project and contributor information.
+- [ShareBite Backend](https://github.com/EngAnwarAlkhteeb/ShareBite-Backend): standalone Express API.
+
+## Maintenance notes
+
+The existing documentation identifies committed `node_modules/` as a cleanup issue. Dependencies should be installed from package manifests rather than tracked in version control. Workspace layout and reproducible builds also need verification.
+
+No production-readiness or deployment claims are made.
